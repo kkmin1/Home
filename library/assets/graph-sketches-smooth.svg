@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#fff"/>
+  <style>
+    .axis{stroke:#333;stroke-width:1.5}.curve{fill:none;stroke:#d45b6a;stroke-width:3}.asym{stroke:#777;stroke-width:1.5;stroke-dasharray:5 5}.label{font:18px Arial}.small{font:14px Arial;fill:#555}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#333"/></marker>
+  </defs>
+  <g transform="translate(0,0)">
+    <g transform="translate(55,45)"><line class="axis" x1="0" y1="90" x2="220" y2="90" marker-end="url(#arrow)"/><line class="axis" x1="70" y1="170" x2="70" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M10 169 C40 164,55 145,70 90 C88 28,130 13,205 8"/><text class="label" x="85" y="24">y = xe^x</text></g>
+    <g transform="translate(340,45)"><line class="axis" x1="0" y1="90" x2="220" y2="90" marker-end="url(#arrow)"/><line class="axis" x1="70" y1="170" x2="70" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 10 C45 28,62 58,70 90 C84 145,125 152,210 105"/><text class="label" x="82" y="24">y = xe^{-x}</text></g>
+    <g transform="translate(625,45)"><line class="axis" x1="0" y1="120" x2="220" y2="120" marker-end="url(#arrow)"/><line class="axis" x1="90" y1="180" x2="90" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M5 115 C50 116,80 121,90 120 C116 116,145 88,210 8"/><text class="label" x="102" y="24">y = x²e^x</text></g>
+    <g transform="translate(910,45)"><line class="axis" x1="0" y1="120" x2="220" y2="120" marker-end="url(#arrow)"/><line class="axis" x1="130" y1="180" x2="130" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 8 C70 80,110 118,130 120 C160 122,188 116,214 103"/><text class="label" x="15" y="24">y = x²e^{-x}</text></g>
+  </g>
+  <g transform="translate(0,230)">
+    <g transform="translate(55,45)"><line class="axis" x1="0" y1="100" x2="220" y2="100" marker-end="url(#arrow)"/><line class="axis" x1="88" y1="170" x2="88" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 118 C55 116,78 109,88 100 C110 82,145 48,210 10"/><text class="label" x="100" y="26">y = x³e^x</text></g>
+    <g transform="translate(340,45)"><line class="axis" x1="0" y1="90" x2="220" y2="90" marker-end="url(#arrow)"/><line class="axis" x1="105" y1="170" x2="105" y2="0" marker-end="url(#arrow)"/><line class="asym" x1="105" y1="170" x2="105" y2="0"/><path class="curve" d="M8 112 C45 115,75 119,96 154"/><path class="curve" d="M114 8 C130 70,160 92,215 108"/><text class="label" x="118" y="25">y = e^x / x</text></g>
+    <g transform="translate(625,45)"><line class="axis" x1="0" y1="105" x2="220" y2="105" marker-end="url(#arrow)"/><line class="axis" x1="90" y1="170" x2="90" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 150 C55 116,72 106,90 105 C112 104,135 135,158 126 C180 116,194 94,214 84"/><text class="label" x="20" y="24">x(x-1)(x-2)e^{-x}</text></g>
+    <g transform="translate(910,45)"><line class="axis" x1="0" y1="95" x2="220" y2="95" marker-end="url(#arrow)"/><line class="axis" x1="70" y1="170" x2="70" y2="0" marker-end="url(#arrow)"/><line class="asym" x1="110" y1="170" x2="110" y2="0"/><line class="asym" x1="150" y1="170" x2="150" y2="0"/><path class="curve" d="M8 118 C50 112,86 90,103 8"/><path class="curve" d="M116 168 C126 132,137 132,144 168"/><path class="curve" d="M156 8 C172 65,190 78,214 48"/><text class="label" x="20" y="24">e^x / ((x-1)(x-2))</text></g>
+  </g>
+  <g transform="translate(0,460)">
+    <g transform="translate(55,45)"><line class="axis" x1="0" y1="100" x2="220" y2="100" marker-end="url(#arrow)"/><line class="axis" x1="110" y1="170" x2="110" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 132 C60 128,92 112,110 30 C128 112,160 128,212 132"/><text class="label" x="122" y="28">1/(x²+1)</text></g>
+    <g transform="translate(340,45)"><line class="axis" x1="0" y1="100" x2="220" y2="100" marker-end="url(#arrow)"/><line class="axis" x1="110" y1="170" x2="110" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 122 C55 130,85 132,110 100 C135 68,165 70,212 78"/><text class="label" x="122" y="28">x/(x²+1)</text></g>
+    <g transform="translate(625,45)"><line class="axis" x1="0" y1="115" x2="220" y2="115" marker-end="url(#arrow)"/><line class="axis" x1="40" y1="170" x2="40" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M42 158 C58 142,75 118,92 115 C126 108,160 58,214 15"/><text class="label" x="80" y="30">y = x ln x</text></g>
+    <g transform="translate(910,45)"><line class="axis" x1="0" y1="115" x2="220" y2="115" marker-end="url(#arrow)"/><line class="axis" x1="55" y1="170" x2="55" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M58 168 C75 130,92 116,110 115 C135 113,165 95,213 105"/><text class="label" x="86" y="30">ln x / x</text></g>
+  </g>
+  <g transform="translate(0,690)">
+    <g transform="translate(55,45)"><line class="axis" x1="0" y1="115" x2="220" y2="115" marker-end="url(#arrow)"/><line class="axis" x1="55" y1="170" x2="55" y2="0" marker-end="url(#arrow)"/><line class="asym" x1="110" y1="170" x2="110" y2="0"/><path class="curve" d="M58 126 C74 124,96 146,106 168"/><path class="curve" d="M114 8 C128 46,158 68,215 18"/><text class="label" x="85" y="30">x / ln x</text></g>
+    <g transform="translate(340,45)"><line class="axis" x1="0" y1="120" x2="220" y2="120" marker-end="url(#arrow)"/><line class="axis" x1="110" y1="170" x2="110" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 20 C55 72,90 110,110 118 C135 127,170 87,214 18"/><text class="label" x="125" y="32">e^x - x</text></g>
+    <g transform="translate(625,45)"><line class="axis" x1="0" y1="120" x2="220" y2="120" marker-end="url(#arrow)"/><line class="axis" x1="110" y1="170" x2="110" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 132 C50 130,82 125,110 28 C138 126,174 132,214 134"/><text class="label" x="128" y="32">2/(x²+3)</text></g>
+    <g transform="translate(910,45)"><line class="axis" x1="0" y1="115" x2="220" y2="115" marker-end="url(#arrow)"/><line class="axis" x1="110" y1="170" x2="110" y2="0" marker-end="url(#arrow)"/><path class="curve" d="M8 133 C62 145,92 140,110 115 C128 90,158 85,214 97"/><text class="label" x="126" y="32">2x/(x²+1)</text></g>
+  </g>
+</svg>

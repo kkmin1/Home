@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>라그랑지안의 물리적 의미 - 슈퍼 사이언스 걸</title><link rel="stylesheet" href="article.css"><script defer src="assets/tex-svg.js"></script></head><body><main><nav><a href="index.html">자료실 · 시범 변환</a></nav><h1>라그랑지안의 물리적 의미 - 슈퍼 사이언스 걸</h1><blockquote>
+<p>출처: 블로그 「슈퍼 사이언스 걸」(Dreistein), 2015-01-15, 「ラグランジアンの物理的な意味」 http://dreistein.hatenablog.com/entry/2015/01/15/080000 원문은 양자장론 학습 시리즈의 한 장면을 인물 대화로 풀어 쓴 짧은 글이다.</p>
+</blockquote>
+<h2 id="라그랑지안과-작용">라그랑지안과 작용</h2>
+<p>고전 역학에서 기본이 되는 양은 작용 <span class="math inline">\(S\)</span>이고, 작용은 라그랑지안 <span class="math inline">\(L\)</span>의 시간 적분이다. 라그랑지안(라그랑주 함수)은 운동 에너지 <span class="math inline">\(T\)</span>와 퍼텐셜 에너지 <span class="math inline">\(V\)</span>의 차를 일반화 좌표 <span class="math inline">\(q_k\)</span>와 그 시간 미분 <span class="math inline">\(\dot{q}_k\)</span>로 나타낸 함수다.</p>
+<p><span class="math display">\[L(q,\dot{q},t) = T - V,\qquad S = \int_{t_0}^{t_1} L\,dt\]</span></p>
+<p>이런 함수를 생각하는 이유는 라그랑지안에서 입자의 운동 방정식을 이끌어 낼 수 있기 때문이다.</p>
+<h2 id="최소-작용의-원리">최소 작용의 원리</h2>
+<p>시각 <span class="math inline">\(t_0\)</span>에 위치 <span class="math inline">\(x_0\)</span>에 있던 입자가 시각 <span class="math inline">\(t_1\)</span>에 위치 <span class="math inline">\(x_1\)</span>로 이동한다고 하자. 역학적 에너지가 보존되는 계에서 두 위치를 잇는 실제 운동은 작용 적분의 변분이 0이 되는 경로로 정해진다.</p>
+<p><span class="math display">\[\delta S = \delta\int_{t_0}^{t_1} L(q,\dot{q},t)\,dt = 0\]</span></p>
+<p>두 위치 사이의 여러 경로 가운데 작용의 변분이 0인 경로(극값)를 따르는 운동만 실현된다는 원리를 최소 작용의 원리라 하며, 이 원리는 운동 방정식과 동등하다.</p>
+<h2 id="왜-그런가-파동의-관점">왜 그런가: 파동의 관점</h2>
+<p>작용이 극값인 경로가 운동 방정식과 같아지는 이유를 이해하려면 고전적인 입자 대신 양자역학적인 파동으로 생각해야 한다. 양자역학에서 입자의 본질은 파동이고, 시작점 O에서 끝점 P로 이동할 때 경로는 하나가 아니라 O에서 P에 이르는 수없이 많은 경로로 파동이 전파된다고 본다.</p>
+<p>경로마다 파동의 진동 방식이 다르며, 그 진동은 작용 적분 <span class="math inline">\(S\)</span>에 의해 정해진다. O에서 P로 가는 천이 진폭은 모든 경로를 지나는 파동의 기여를 더한 것으로 쓴다(<span class="math inline">\(A\)</span>는 계수, 원문은 <span class="math inline">\(\hbar = 1\)</span>로 둔 표기이며 일반적으로는 <span class="math inline">\(e^{iS/\hbar}\)</span>).</p>
+<p><span class="math display">\[U_{O\to P} = \sum_{\text{O에서 P에 이르는 모든 경로}} A\,e^{iS}\]</span></p>
+<h2 id="고전-경로만-남는-이유">고전 경로만 남는 이유</h2>
+<ul>
+<li>작용이 극값(최소)에 가까운 경로를 지나는 파동은 위상이 천천히 변해서 이웃 경로의 파동과 서로 강화된다.</li>
+<li>작용이 크게 달라지는 경로를 지나는 파동은 위상이 빠르게 변해서 이웃 경로의 파동과 마루와 골이 겹쳐 서로 상쇄된다.</li>
+<li>그 결과 작용이 큰 경로의 기여는 사라지고 작용이 극값인 경로의 기여만 남으며, 남은 경로가 고전적인 운동 방정식의 경로와 일치한다.</li>
+</ul>
+<p>이는 정류값법(stationary phase method)의 생각과 비슷하다. 라그랑지안은 파동의 진동 양상을 정하는 기본 양이며, 입자를 파동으로 보면 그 본질을 이해할 수 있다는 것이 글의 결론이다. 이 논의는 <span class="pending" title="미게시 문서: 물리/경로적분">경로적분</span>으로 이어진다.</p>
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><span class="pending" title="미게시 문서: 인문수학인문물리/라그랑쥬 역학">라그랑쥬 역학</span> — 라그랑주 역학의 물리적 의미를 한국어로 자세히 다루는 자매 문서</li>
+<li>[통계역학] 해석역학 (물리/[통계역학] 해석역학.md) — 같은 해석역학(라그랑주 역학) 주제를 다루는 자매 문서</li>
+<li><span class="pending" title="미게시 문서: 물리/Generalized Momenta">Generalized Momenta</span> — 라그랑주 역학에서 파생되는 일반화 운동량 개념</li>
+</ul>
+<h2 id="관련-개념">관련 개념</h2>
+<ul>
+<li><span class="pending" title="미게시 문서: _analysis/wiki_hubs/고전역학과 해석역학">고전역학과 해석역학</span></li>
+</ul>
+</main></body></html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%">
+<rect width="420" height="270" fill="white"/>
+<circle cx="130" cy="125" r="70" fill="#9ecae1" fill-opacity="0.6" stroke="#3182bd"/>
+<circle cx="220" cy="125" r="70" fill="#fdd0a2" fill-opacity="0.6" stroke="#e6550d"/>
+<circle cx="175" cy="190" r="70" fill="#c7e9c0" fill-opacity="0.6" stroke="#31a354"/>
+<text x="130" y="95" font-size="14" font-weight="bold" text-anchor="middle">Agent AI</text>
+<text x="130" y="115" font-size="12" text-anchor="middle">White-collar</text>
+<text x="130" y="132" font-size="12" text-anchor="middle">office, law, support</text>
+<text x="220" y="95" font-size="14" font-weight="bold" text-anchor="middle">Physical AI</text>
+<text x="220" y="115" font-size="12" text-anchor="middle">Blue-collar</text>
+<text x="220" y="132" font-size="12" text-anchor="middle">factory, logistics</text>
+<text x="175" y="188" font-size="14" font-weight="bold" text-anchor="middle">Research AI</text>
+<text x="175" y="208" font-size="12" text-anchor="middle">Scientists</text>
+<text x="175" y="225" font-size="12" text-anchor="middle">math, code, R&amp;D</text>
+<text x="175" y="147" font-size="13" font-weight="bold" text-anchor="middle">Human labor under pressure</text>
+</svg>

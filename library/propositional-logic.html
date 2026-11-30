@@ -1,0 +1,273 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>명제논리와_거짓_양자택일</title><link rel="stylesheet" href="article.css"><script defer src="assets/tex-svg.js"></script></head><body><main><nav><a href="index.html">자료실 · 시범 변환</a></nav><h1 id="명제논리와-거짓-양자택일">명제논리와 거짓 양자택일</h1>
+<h2 id="개요">개요</h2>
+<p>고등학교 수학에서 배우는 명제논리는 단순한 수학 기호의 문제가 아니라 역사·정치·경제·사회 논쟁에서 논리적 오류를 판별하는 데 직접 사용할 수 있다.</p>
+<p>특히 현실 토론에서 자주 나타나는 오류는 다음 두 가지다.</p>
+<ol type="1">
+<li>원명제와 역명제를 혼동하는 오류</li>
+<li>두 경쟁 가설이 전체 가능성을 모두 포괄한다고 암묵적으로 가정하는 거짓 양자택일</li>
+</ol>
+<p>핵심 원칙은 다음과 같다.</p>
+<blockquote>
+<p>상대 가설의 반증은 자기 가설의 증명이 아니다. 두 가설이 서로의 정확한 여집합일 때만 한쪽의 부정이 다른 쪽의 긍정이 된다.</p>
+</blockquote>
+<hr />
+<h2 id="명제의-기본-구조">1. 명제의 기본 구조</h2>
+<p>명제를</p>
+<p><span class="math display">\[
+p \rightarrow q
+\]</span> 라고 하자.</p>
+<p>이는 “p이면 q이다”라는 뜻이다.</p>
+<p>예:</p>
+<ul>
+<li>p: 어떤 수가 4의 배수이다.</li>
+<li>q: 그 수가 2의 배수이다.</li>
+</ul>
+<p>그러면</p>
+<p><span class="math display">\[
+p \rightarrow q
+\]</span> 는 참이다.</p>
+<h3 id="역">역</h3>
+<p>원명제의 역은</p>
+<p><span class="math display">\[
+q \rightarrow p
+\]</span> 이다.</p>
+<p>즉 “2의 배수이면 4의 배수이다”인데, 이는 거짓이다.</p>
+<p>따라서 일반적으로</p>
+<p><span class="math display">\[
+p \rightarrow q \not\equiv q \rightarrow p
+\]</span> 이다.</p>
+<h3 id="대우">대우</h3>
+<p>원명제의 대우는</p>
+<p><span class="math display">\[
+\neg q \rightarrow \neg p
+\]</span> 이다.</p>
+<p>원명제와 대우는 항상 동치이다.</p>
+<p><span class="math display">\[
+p \rightarrow q \equiv \neg q \rightarrow \neg p
+\]</span> 따라서 논리적으로 안전한 변환은 “역”이 아니라 “대우”이다.</p>
+<hr />
+<h2 id="현실-토론에서의-역명제-오류">2. 현실 토론에서의 역명제 오류</h2>
+<p>현실 토론에서는 다음과 같은 형태가 자주 등장한다.</p>
+<p><span class="math display">\[
+p \rightarrow q
+\]</span> 이라는 관계가 있을 때,</p>
+<p><span class="math display">\[
+q \rightarrow p
+\]</span> 도 참인 것처럼 취급하는 것이다.</p>
+<p>예를 들어 어떤 이론 A가 참이면 특정 현상 X가 나타난다고 하자.</p>
+<p><span class="math display">\[
+A \rightarrow X
+\]</span> 그런데 X가 관찰되었다는 이유만으로</p>
+<p><span class="math display">\[
+X \rightarrow A
+\]</span> 라고 결론 내리면 안 된다.</p>
+<p>X는 A가 아닌 다른 원인 B, C, D에 의해서도 나타날 수 있기 때문이다.</p>
+<p>이 오류는 형식논리에서 흔히 <strong>후건긍정(affirming the consequent)</strong>과 연결된다.</p>
+<p><span class="math display">\[
+A \rightarrow X
+\]</span> <span class="math display">\[
+X
+\]</span> <span class="math display">\[
+\therefore A
+\]</span> 이 추론은 일반적으로 성립하지 않는다.</p>
+<hr />
+<h2 id="경쟁-가설과-집합">3. 경쟁 가설과 집합</h2>
+<p>두 경쟁 가설 A와 B가 있다고 하자.</p>
+<p>두 집합이 서로 겹치지 않는다고 가정할 수 있다.</p>
+<p><span class="math display">\[
+A \cap B = \varnothing
+\]</span> 그러나 이것만으로는</p>
+<p><span class="math display">\[
+A \cup B = U
+\]</span> 라고 할 수 없다.</p>
+<p>즉 A와 B가 상호배타적이라고 해서 두 가설이 전체 가능한 설명을 모두 포함하는 것은 아니다.</p>
+<p>실제 가능세계는 다음과 같을 수 있다.</p>
+<p><span class="math display">\[
+U = A \cup B \cup C \cup D \cup \cdots
+\]</span> 이 경우</p>
+<p><span class="math display">\[
+\neg A = B \cup C \cup D \cup \cdots
+\]</span> 이다.</p>
+<p>따라서</p>
+<p><span class="math display">\[
+\boxed{\neg A \not\Rightarrow B}
+\]</span> 이다.</p>
+<p>즉 A가 틀렸다는 사실만으로 B가 참이라는 결론은 나오지 않는다.</p>
+<hr />
+<h2 id="언제-neg-a-rightarrow-b가-성립하는가">4. 언제 (\neg A \Rightarrow B)가 성립하는가</h2>
+<p>A와 B가 다음 두 조건을 동시에 만족해야 한다.</p>
+<h3 id="상호배타성">① 상호배타성</h3>
+<p><span class="math display">\[
+A \cap B = \varnothing
+\]</span> ### ② 전체포괄성</p>
+<p><span class="math display">\[
+A \cup B = U
+\]</span> 이 두 조건이 모두 성립하면</p>
+<p><span class="math display">\[
+B = \neg A
+\]</span> 이므로</p>
+<p><span class="math display">\[
+\neg A \iff B
+\]</span> 이다.</p>
+<p>예를 들어 정수 전체를 짝수와 홀수로 나누면</p>
+<p><span class="math display">\[
+U = \text{짝수} \cup \text{홀수}
+\]</span> 이고 두 집합은 겹치지 않는다.</p>
+<p>따라서</p>
+<blockquote>
+<p>짝수가 아니다 → 홀수이다.</p>
+</blockquote>
+<p>는 올바른 추론이다.</p>
+<p>그러나 현실의 역사·정치·경제 이론들은 대부분 이런 완전한 이분법 구조가 아니다.</p>
+<hr />
+<h2 id="거짓-양자택일">5. 거짓 양자택일</h2>
+<p>현실 논쟁에서 흔히 나타나는 형식은 다음과 같다.</p>
+<blockquote>
+<p>A가 틀렸다. 그러므로 B가 옳다.</p>
+</blockquote>
+<p>이 추론이 성립하려면 사실상</p>
+<p><span class="math display">\[
+B = \neg A
+\]</span> 여야 한다.</p>
+<p>하지만 실제로는 흔히</p>
+<p><span class="math display">\[
+B \subsetneq \neg A
+\]</span> 이다.</p>
+<p>즉 “A가 아닌 모든 경우” 중 B는 단 하나의 후보일 뿐이다.</p>
+<p>그럼에도 A와 B밖에 없는 것처럼 논의를 구성하면 <strong>거짓 양자택일(false dichotomy, false dilemma)</strong>이 된다.</p>
+<p>이 오류의 핵심은 선택지를 두 개로 줄인 데 있다.</p>
+<p><span class="math display">\[
+A \lor B
+\]</span> 라고 먼저 가정해 놓고</p>
+<p><span class="math display">\[
+\neg A
+\]</span> 에서</p>
+<p><span class="math display">\[
+\therefore B
+\]</span> 를 이끌어내는 것이다.</p>
+<p>문제는 실제로는</p>
+<p><span class="math display">\[
+A \lor B \lor C \lor D \lor \cdots
+\]</span> 일 수 있다는 점이다.</p>
+<hr />
+<h2 id="역사학-논쟁의-예">6. 역사학 논쟁의 예</h2>
+<p>가령 다음 두 가설이 있다고 하자.</p>
+<ul>
+<li>A: 대륙설</li>
+<li>B: 한반도 중심설</li>
+</ul>
+<p>이 두 가설이 서로 충돌한다고 해서</p>
+<p><span class="math display">\[
+A \cup B = U
+\]</span> 인 것은 아니다.</p>
+<p>다른 가능성으로</p>
+<ul>
+<li>만주·요동 중심설</li>
+<li>시대별 위치 변화설</li>
+<li>혼합설</li>
+<li>기존 두 가설 모두 수정되어야 하는 경우</li>
+</ul>
+<p>등이 존재할 수 있다.</p>
+<p>따라서</p>
+<blockquote>
+<p>“대륙설의 어떤 근거가 틀렸다. 따라서 한반도 중심설이 참이다.”</p>
+</blockquote>
+<p>는 논리적으로 성립하지 않는다.</p>
+<p>정확한 결론은 우선</p>
+<blockquote>
+<p>“대륙설의 그 근거는 약화되거나 반박되었다.”</p>
+</blockquote>
+<p>까지이다.</p>
+<p>한반도 중심설이 참이라고 주장하려면 한반도 중심설 자체의 독립적인 증거가 추가로 필요하다.</p>
+<p>즉</p>
+<p><span class="math display">\[
+\text{상대 가설의 반증} \neq \text{자기 가설의 증명}
+\]</span> 이다.</p>
+<hr />
+<h2 id="정치이데올로기-논쟁의-예">7. 정치·이데올로기 논쟁의 예</h2>
+<p>좌우 이데올로기 논쟁에서도 같은 오류가 자주 나타난다.</p>
+<p>예를 들어</p>
+<ul>
+<li>A: 좌파의 특정 정책</li>
+<li>B: 우파의 특정 정책</li>
+</ul>
+<p>이라고 하자.</p>
+<p>현실의 정책 선택지는 보통 A와 B만 존재하지 않는다.</p>
+<p><span class="math display">\[
+U = A \cup B \cup C \cup D \cup \cdots
+\]</span> 따라서</p>
+<blockquote>
+<p>“좌파 정책 A가 실패했다. 그러므로 우파 정책 B가 옳다.”</p>
+</blockquote>
+<p>또는</p>
+<blockquote>
+<p>“우파 정책 B에 문제가 있다. 그러므로 좌파 정책 A가 옳다.”</p>
+</blockquote>
+<p>라는 논법은 별도의 입증 없이는 성립하지 않는다.</p>
+<p>정책 A의 실패는 A에 대한 정보이고, 정책 B의 타당성은 B에 대한 별도의 문제이다.</p>
+<p>이를 간단히 쓰면</p>
+<p><span class="math display">\[
+\boxed{\neg A \not\Rightarrow B}
+\]</span> 이다.</p>
+<hr />
+<h2 id="논쟁에서-유용한-체크-질문">8. 논쟁에서 유용한 체크 질문</h2>
+<p>어떤 사람이 상대 주장을 비판한 뒤 자기 주장을 참으로 연결하려 할 때 다음 질문을 던질 수 있다.</p>
+<blockquote>
+<p>상대방의 주장이 틀렸다고 가정해도, 왜 반드시 당신의 주장이 참이어야 하는가?</p>
+</blockquote>
+<p>이 질문은 숨겨진 전제를 드러낸다.</p>
+<p>그 사람이 실제로 주장하는 것은 종종 다음과 같다.</p>
+<p><span class="math display">\[
+A \lor B
+\]</span> 그러나 이 전제가 증명되지 않았다면</p>
+<p><span class="math display">\[
+\neg A \therefore B
+\]</span> 라는 결론도 성립하지 않는다.</p>
+<p>따라서 토론에서는 먼저 다음을 확인해야 한다.</p>
+<ol type="1">
+<li>A와 B는 정말 상호배타적인가?</li>
+<li>A와 B는 가능한 모든 경우를 포괄하는가?</li>
+<li>B는 정말 (\neg A)와 같은가?</li>
+<li>상대방의 반증과 별개로 B를 지지하는 독립적인 증거가 있는가?</li>
+</ol>
+<hr />
+<h2 id="핵심-공식">9. 핵심 공식</h2>
+<h3 id="원명제와-대우">원명제와 대우</h3>
+<p><span class="math display">\[
+\boxed{p \rightarrow q \equiv \neg q \rightarrow \neg p}
+\]</span> ### 원명제와 역</p>
+<p><span class="math display">\[
+\boxed{p \rightarrow q \not\equiv q \rightarrow p}
+\]</span> ### 경쟁 가설</p>
+<p>A와 B가 전체집합을 완전히 양분하지 않는다면</p>
+<p><span class="math display">\[
+\boxed{\neg A \not\Rightarrow B}
+\]</span> ### 가장 중요한 실전 원칙</p>
+<p><span class="math display">\[
+\boxed{\text{상대 가설의 반증} \neq \text{자기 가설의 증명}}
+\]</span> —</p>
+<h2 id="인문학적-의미">10. 인문학적 의미</h2>
+<p>명제논리의 중요한 교훈은 “어떤 주장이 틀렸는가”와 “어떤 주장이 맞는가”가 서로 다른 문제라는 것이다.</p>
+<p>논쟁에서는 상대방의 오류를 찾아내는 일이 자기 이론을 직접 증명하는 것보다 쉬운 경우가 많다. 그래서 논자는 상대 이론을 충분히 공격한 뒤 독자가 자연스럽게 자기 이론을 받아들이도록 유도하기 쉽다.</p>
+<p>그러나 논리적으로는 그 사이에 하나의 단계가 빠져 있다.</p>
+<p><span class="math display">\[
+\text{A의 실패}
+\]</span> 에서 직접</p>
+<p><span class="math display">\[
+\text{B의 성공}
+\]</span> 으로 갈 수 없다.</p>
+<p>그 사이에는 항상 다음 질문이 필요하다.</p>
+<p><span class="math display">\[
+\text{“A가 아니라면 가능한 다른 설명은 무엇인가?”}
+\]</span> 이 질문이 역사·정치·경제·사회 논쟁에서 거짓 양자택일을 피하게 해주는 핵심 장치이다.</p>
+<hr />
+<h2 id="관련-문서">관련 문서</h2>
+<ul>
+<li><span class="pending" title="미게시 문서: 역관계">역관계</span></li>
+<li><span class="pending" title="미게시 문서: 함수적(인과적) 방법론의 환상">함수적(인과적) 방법론의 환상</span></li>
+<li><span class="pending" title="미게시 문서: Trade-off의 수학과 선택의 철학">Trade-off의 수학과 선택의 철학</span></li>
+<li><span class="pending" title="미게시 문서: 복잡계/복잡계 개요">복잡계 개요</span></li>
+</ul>
+<h2 id="키워드">키워드</h2>
+<p>#명제논리 #역명제 #대우 #후건긍정 #거짓양자택일 #경쟁가설 #논리적오류 #인문수학</p>
+</main></body></html>

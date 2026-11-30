@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="345.6pt" viewBox="0 0 648 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T05:34:26.391142</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 648 345.6 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 296.53043 111.375037 
+Q 230.363456 174.61652 165.489657 236.622004 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 170.190528 235.172243 
+L 165.489657 236.622004 
+L 167.150371 231.99145 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 174.730477 264.112 
+Q 324.002223 264.112 471.485114 264.112 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 467.085114 261.912 
+L 471.485114 264.112 
+L 467.085114 266.312 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 483.80243 237.856963 
+Q 417.635456 174.61548 352.761657 112.609996 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 354.422371 117.24055 
+L 352.761657 112.609996 
+L 357.462528 114.059757 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 236.6064 109.98 
+L 411.3936 109.98 
+Q 414.5148 109.98 414.5148 107.494 
+L 414.5148 62.746 
+Q 414.5148 60.26 411.3936 60.26 
+L 236.6064 60.26 
+Q 233.4852 60.26 233.4852 62.746 
+L 233.4852 107.494 
+Q 233.4852 109.98 236.6064 109.98 
+z
+" clip-path="url(#p80172c5245)" style="fill: #e8f0f8; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 49.3344 288.972 
+L 224.1216 288.972 
+Q 227.2428 288.972 227.2428 286.486 
+L 227.2428 241.738 
+Q 227.2428 239.252 224.1216 239.252 
+L 49.3344 239.252 
+Q 46.2132 239.252 46.2132 241.738 
+L 46.2132 286.486 
+Q 46.2132 288.972 49.3344 288.972 
+z
+" clip-path="url(#p80172c5245)" style="fill: #e8f0f8; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 423.8784 288.972 
+L 598.6656 288.972 
+Q 601.7868 288.972 601.7868 286.486 
+L 601.7868 241.738 
+Q 601.7868 239.252 598.6656 239.252 
+L 423.8784 239.252 
+Q 420.7572 239.252 420.7572 241.738 
+L 420.7572 286.486 
+Q 420.7572 288.972 423.8784 288.972 
+z
+" clip-path="url(#p80172c5245)" style="fill: #e8f0f8; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="324" y="23.4" transform="rotate(-0 324 23.4)">Potential three-way power contest</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="324" y="88.155312" transform="rotate(-0 324 88.155312)">State institutions</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="136.728" y="267.147312" transform="rotate(-0 136.728 267.147312)">AI corporations</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(469.445359 260.988516)">Autonomous AI</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(472.749656 273.306109)">(hypothetical)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p80172c5245">
+   <rect x="11.88" y="35.4" width="624.24" height="298.32"/>
+  </clipPath>
+ </defs>
+</svg>

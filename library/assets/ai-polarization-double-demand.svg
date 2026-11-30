@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%">
+<rect width="420" height="260" fill="white"/>
+<line x1="45" y1="220" x2="392" y2="220" stroke="black"/>
+<line x1="45" y1="25" x2="45" y2="220" stroke="black"/>
+<path d="M45 190 C100 190 120 170 150 120 S220 60 270 58 S340 58 392 60" fill="none" stroke="#2b8cbe" stroke-width="3"/>
+<path d="M45 220 C160 220 210 220 240 200 S290 135 330 110 S365 95 392 92" fill="none" stroke="#d95f0e" stroke-width="3"/>
+<path d="M45 190 C100 190 120 170 150 120 S220 60 270 58 S310 50 340 28 S370 12 392 8" fill="none" stroke="#238b45" stroke-width="4"/>
+<text x="250" y="72" font-size="12" fill="#2b8cbe">Generative AI</text>
+<text x="300" y="128" font-size="12" fill="#d95f0e">Physical AI</text>
+<text x="292" y="22" font-size="12" fill="#238b45">Total demand</text>
+<text x="220" y="248" font-size="12" text-anchor="middle">Time</text>
+<text x="15" y="130" font-size="12" text-anchor="middle" transform="rotate(-90 15 130)">Demand</text>
+<text x="100" y="235" font-size="11">Phase 1</text><text x="220" y="235" font-size="11">Phase 2</text><text x="330" y="235" font-size="11">Phase 3</text>
+</svg>

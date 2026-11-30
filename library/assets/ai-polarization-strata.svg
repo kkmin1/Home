@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="338.4pt" viewBox="0 0 504 338.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T05:34:26.435272</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 338.4 
+L 504 338.4 
+L 504 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.6944 302.09712 
+L 463.3056 302.09712 
+Q 465.22656 302.09712 465.22656 299.7144 
+L 465.22656 249.0816 
+Q 465.22656 246.69888 463.3056 246.69888 
+L 40.6944 246.69888 
+Q 38.77344 246.69888 38.77344 249.0816 
+L 38.77344 299.7144 
+Q 38.77344 302.09712 40.6944 302.09712 
+z
+" clip-path="url(#pfeddec0db4)" style="fill: #e8f0f8; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.7184 239.55072 
+L 415.2816 239.55072 
+Q 417.20256 239.55072 417.20256 237.168 
+L 417.20256 186.5352 
+Q 417.20256 184.15248 415.2816 184.15248 
+L 88.7184 184.15248 
+Q 86.79744 184.15248 86.79744 186.5352 
+L 86.79744 237.168 
+Q 86.79744 239.55072 88.7184 239.55072 
+z
+" clip-path="url(#pfeddec0db4)" style="fill: #d8e6f3; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 136.7424 177.00432 
+L 367.2576 177.00432 
+Q 369.17856 177.00432 369.17856 174.6216 
+L 369.17856 123.9888 
+Q 369.17856 121.60608 367.2576 121.60608 
+L 136.7424 121.60608 
+Q 134.82144 121.60608 134.82144 123.9888 
+L 134.82144 174.6216 
+Q 134.82144 177.00432 136.7424 177.00432 
+z
+" clip-path="url(#pfeddec0db4)" style="fill: #b5d0e7; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 184.7664 114.45792 
+L 319.2336 114.45792 
+Q 321.15456 114.45792 321.15456 112.0752 
+L 321.15456 61.4424 
+Q 321.15456 59.05968 319.2336 59.05968 
+L 184.7664 59.05968 
+Q 182.84544 59.05968 182.84544 61.4424 
+L 182.84544 112.0752 
+Q 182.84544 114.45792 184.7664 114.45792 
+z
+" clip-path="url(#pfeddec0db4)" style="fill: #91b6d6; stroke: #365b80; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="252" y="277.157375" transform="rotate(-0 252 277.157375)">Precarious workers / dependent users</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="252" y="214.610975" transform="rotate(-0 252 214.610975)">Artificial agents (not a human income class)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="252" y="152.064575" transform="rotate(-0 252 152.064575)">Platform stars / scarce specialists</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="252" y="89.518175" transform="rotate(-0 252 89.518175)">Platform owners</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle" x="252" y="22.68" transform="rotate(-0 252 22.68)">Future social strata: conceptual model</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfeddec0db4">
+   <rect x="11.88" y="28.68" width="480.24" height="297.84"/>
+  </clipPath>
+ </defs>
+</svg>
