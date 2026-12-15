@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dynamic cooperative and noncooperative game</title>
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="game-theory.css">
+<style>
+main{word-break:keep-all;overflow-wrap:anywhere}
+main a{color:#4338a4;text-decoration:underline;text-underline-offset:.2em}
+main h2{border-top:1px solid #d6dce6;padding-top:.8em;scroll-margin-top:1em}
+nav,footer{font-size:.95rem;line-height:2}
+.toc{background:#f4f5ff;border-left:4px solid #6366f1;padding:.8em 1em;margin:1.6rem 0}
+.toc a{display:inline-block}
+main ul,main ol{padding-left:1.55em}
+main li{margin:.45em 0}
+.scroll-table{overflow-x:auto;max-width:100%;margin:1.2rem 0}
+main table{font-variant-numeric:tabular-nums;margin:0 auto;min-width: min(100%,36rem);width:max-content}
+main th,main td{white-space:nowrap;padding:.55em .85em;border:1px solid #cbd5e1;color:#1f2926;overflow-wrap:normal}
+main th,main tr>:first-child{text-align:center!important;vertical-align:middle!important;font-weight:600}
+main thead th{background:#eef2ff}
+main tbody tr:nth-child(even){background:#f8fafc}
+math[display=block]{display:block;text-align:center;overflow-x:auto;padding:.75em 0}
+footer{border-top:1px solid #d6dce6;margin-top:2em;padding-top:1em}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="상위 목차"><a href="game.html#dynamic-game">게임이론 목차</a> / 15</nav>
+<h1 id="dynamic-cooperative-and-noncooperative-game">dynamic cooperative and noncooperative game</h1>
+<p><strong>동태적 협조·비협조 게임과 합종연횡</strong> · 2026년 12월 16일</p>
+<p>네 사람이 남은 경연에서 1위와 2위가 손잡고 3위를 탈락시킨다. 다음 판에서 두 사람은 서로를 떨어뜨리려고 4위에게 손을 내민다. 두 사람 모두 이렇게 될 줄 알았다면 처음부터 왜 손을 잡았을까?</p>
+<p>답은 <strong>그 제안을 거절하면 다음에 누가 누구와 손을 잡는가</strong>에 달려 있다. 같은 상대도 이번 판에는 꼭 필요한 동맹이고, 다음 판에는 결승에서 가장 피하고 싶은 경쟁자가 될 수 있다.</p>
+<nav aria-label="본문 목차" class="toc"><a href="#choice">동맹의 선택</a> · <a href="#defection">합종의 붕괴</a> · <a href="#four">네 사람의 게임</a> · <a href="#initiative">주도권 경쟁</a> · <a href="#rival">경쟁자의 존속 가치</a> · <a href="#core">코어</a> · <a href="#history">역사 사례</a> · <a href="#notes">계산과 참고 문헌</a></nav>
+<h2 id="choice">1. 누구와 손잡아야 우승할까?</h2>
+<p>상금 100억 원을 두고 A, B, C가 경쟁한다. 실력은 각각 50, 30, 20이다. 둘이 한 팀을 이뤄 이기면 두 사람이 결승에 오른다. 지면 두 사람 모두 탈락한다. B가 어느 팀을 택할지 생각해 보자.</p>
+<div class="scroll-table" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: center;">B의 선택</th>
+<th style="text-align: right;">이번 판 승률</th>
+<th style="text-align: right;">결승에서 B의 승률</th>
+<th style="text-align: right;">최종 우승 확률</th>
+<th style="text-align: right;">기대 상금</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A와 연합</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">30/80 = 37.5%</td>
+<td style="text-align: right;">33.75%</td>
+<td style="text-align: right;">33.75억 원</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">C와 연합</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">30/50 = 60%</td>
+<td style="text-align: right;"><strong>42%</strong></td>
+<td style="text-align: right;"><strong>42억 원</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>이번 판 승률은 설명을 위해 가정했다. 결승 승률은 두 사람의 실력에 비례한다. B는 C를 택하면 당장 이길 가능성이 20%포인트 낮아진다. 그래도 최종 우승 확률은 8.25%포인트 높아진다. 결승 상대가 바뀌기 때문이다.</p>
+<p>얼마나 위험해져도 C와 손을 잡을까? A와 손잡을 때 기대하는 우승 확률은 33.75%다. C와 결승에서 만났을 때 B의 승률은 60%이므로 둘이 이번 판을 이길 확률이 <strong>56.25%</strong>를 넘으면 B는 C를 선호한다. 강자 견제에 나설 것인지는 약자끼리 실제로 이길 가능성에 달려 있다. 여기까지는 B의 선호를 구한 것이므로 C의 동의도 확인해야 한다.</p>
+<h2 id="defection">2. 함께 버티는 편이 좋은데 왜 먼저 이탈할까?</h2>
+<p>두 약소국이 끝까지 협력하면 각각 100을 얻는다고 하자. 내가 먼저 강대국과 제휴하면 60을 얻고, 상대국이 먼저 이탈하면 나는 0을 받는다. 상대국이 이탈할 가능성을 절반으로 본다면 기다릴 때 기대하는 값은 50이다. 먼저 움직여 얻는 60이 더 크다.</p>
+<div class="scroll-table" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: center;">상대방이 먼저 이탈할 확률</th>
+<th style="text-align: right;">협력 유지의 기대값</th>
+<th style="text-align: right;">먼저 이탈할 때</th>
+<th style="text-align: center;">유리한 선택</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">20%</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: center;">협력 유지</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">40%</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: center;">무차별</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50%</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: center;">이탈</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">80%</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: center;">이탈</td>
+</tr>
+</tbody>
+</table></div>
+<p>공동 협력의 값이 C, 먼저 이탈하면 D, 뒤늦게 혼자 남으면 E이고 C &gt; D &gt; E라 하자. 협력을 유지하면 (1−p)C + pE를 기대한다. 따라서 이탈할 유인이 생기는 경계는 다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mi>C</mi><mo>−</mo><mi>D</mi></mrow><mrow><mi>C</mi><mo>−</mo><mi>E</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p^*=\frac{C-D}{C-E}.
+</annotation></semantics></math></p>
+<p>여기서 40%는 실제 역사에서 추정한 수치가 아니다. 상대방의 선택에 대한 믿음이 어느 지점에서 내 선택을 바꾸는지 보여주는 예다. 다음 게임에서는 거절한 뒤 상대가 할 행동까지 직접 계산한다.</p>
+<h2 id="four">3. 네 사람이 남았을 때 3위가 먼저 탈락하는 이유</h2>
+<p>이번에는 경연의 규칙을 조금 바꾼다. 실력은 A 40, B 35, C 25, D 29다. 실력순으로는 A, B, D, C다. 상금은 100억 원이다. 각자 위험에 중립적이며 기대 상금에서 자신이 부담하는 비용을 뺀 금액을 최대화한다.</p>
+<ul>
+<li>네 사람 중 둘이 합의해 실력 총합 129의 절반을 넘으면 나머지 두 사람 가운데 한 명을 탈락시킬 수 있다. 첫 제안에는 비용이 없다.</li>
+<li>합의하지 않고 멈추면 남은 사람들이 실력에 비례해 상금을 나눈다. 첫 판에서 A의 몫은 100 × 40/129 = 31.01억 원이다.</li>
+<li>탈락자는 복귀하지 않는다. 남은 사람들의 실력은 그대로이고 동맹의 효력은 한 판만 지속된다.</li>
+<li>세 사람이 남으면 제안 순서를 정할 권리를 놓고 경쟁한다. 참여 비용은 10억 원이다. 연합이 성립하면 둘이 결승에 나가고 한 사람이 상금을 받는다.</li>
+</ul>
+<h3 id="마지막-판에서부터-거꾸로-계산하기">마지막 판에서부터 거꾸로 계산하기</h3>
+<p>결승에서는 실력 차이가 크게 작용한다고 가정한다. 실력을 네 번 곱한 값에 비례해 우승 확률을 정한다. 네제곱은 사례를 위한 설정이며 관측 자료에서 얻은 값은 아니다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msubsup><mi>w</mi><mi>i</mi><mn>4</mn></msubsup><mrow><msubsup><mi>w</mi><mi>i</mi><mn>4</mn></msubsup><mo>+</mo><msubsup><mi>w</mi><mi>j</mi><mn>4</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_i(i,j)=\frac{w_i^4}{w_i^4+w_j^4}.
+</annotation></semantics></math></p>
+<p>예를 들어 A는 B와 결승을 치르면 63.04%, C와 치르면 86.76%의 확률로 우승한다. B 역시 A를 만나면 36.96%, C를 만나면 79.35%다. <strong>A와 B가 가장 원하는 결승 상대는 똑같이 C다.</strong></p>
+<p>세 사람이 남은 각 경우에 아래 4절의 규칙을 적용해 계산한 결과가 다음 표다. 금액은 억 원이고 이후 경쟁 비용을 이미 뺐다. 탈락자는 0을 받는다.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">첫 탈락자</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: center;">다음 판 주도권에 도전하는 사람</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">현상 유지</td>
+<td style="text-align: right;">31.01</td>
+<td style="text-align: right;">27.13</td>
+<td style="text-align: right;">19.38</td>
+<td style="text-align: right;">22.48</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">35.58</td>
+<td style="text-align: right;">54.42</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">35.58</td>
+<td style="text-align: right;">54.42</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">57.97</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">32.03</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>D</strong></td>
+<td style="text-align: right;"><strong>33.38</strong></td>
+<td style="text-align: right;"><strong>29.67</strong></td>
+<td style="text-align: right;">16.95</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: center;">A, B</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 탈락 행은 비교용이다. B와 D의 합조차 64이므로 A를 제외한 두 사람은 과반인 64.5를 넘지 못한다.</p>
+<h3 id="누가-누구의-제안을-받아들일까">누가 누구의 제안을 받아들일까?</h3>
+<p>B에게 가장 좋은 결과는 C를 탈락시켜 57.97을 얻는 것이다. 하지만 함께할 A의 기대값이 0으로 떨어진다. A는 거절한다. 반면 D를 탈락시키면 A와 B가 함께 이익을 얻는다.</p>
+<div class="scroll-table" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: center;">연합</th>
+<th style="text-align: center;">탈락 대상</th>
+<th style="text-align: right;">첫 구성원의 순이익</th>
+<th style="text-align: right;">둘째 구성원의 순이익</th>
+<th style="text-align: center;">둘 다 찬성할 유인</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">AB</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">−31.01</td>
+<td style="text-align: right;">+30.84</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>AB</strong></td>
+<td style="text-align: center;"><strong>D</strong></td>
+<td style="text-align: right;"><strong>+2.37</strong></td>
+<td style="text-align: right;"><strong>+2.54</strong></td>
+<td style="text-align: center;"><strong>있음</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">AC</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">−31.01</td>
+<td style="text-align: right;">+16.20</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">AC</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">+2.37</td>
+<td style="text-align: right;">−2.43</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">AD</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">−31.01</td>
+<td style="text-align: right;">+31.94</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">AD</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">−31.01</td>
+<td style="text-align: right;">+9.55</td>
+<td style="text-align: center;">없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>여섯 선택 중 현상 유지보다 두 사람 모두에게 유리한 선택은 하나다. <strong>A와 B가 손잡고 D를 떨어뜨린다.</strong> 다음 판에 서로를 배제할 가능성까지 계산에 넣고도 둘 다 이득이다. 이 결론은 두 사람이 함께 현상을 바꿀 수 있다는 기준을 쓴다. 먼저 제안할 사람을 정하지 못해 아무도 움직이지 않는 가능성까지 배제한 것은 아니다.</p>
+<h2 id="initiative">4. 어제의 동맹이 오늘은 C를 놓고 경쟁한다</h2>
+<p>D가 떠나면 제안권 경쟁이 시작된다. 참여자 전원이 비용을 내고 그중 한 명이 같은 확률로 제안권을 얻는다. 아무도 참가하지 않으면 A, B, C는 각각 40, 35, 25를 받는다. 제안권자는 먼저 한 사람을 고른다. 거절당하면 다른 사람에게 제안하고, 두 번 모두 실패하면 남은 두 사람이 마지막으로 협상한다. 각 조합은 한 번만 협상한다.</p>
+<p><strong>A가 C에게 손을 내밀면 C는 왜 받아들일까?</strong> C의 결승 기대 상금은 13.24다. 현상 유지 몫인 25보다 작다. 그런데 C가 거절하면 A는 B에게 간다. 마지막 BC 협상만 남으면 C는 20.65보다 현상 유지 25를 선호하므로, 그 직전의 B는 35에 머무르기보다 A의 제안을 받아들여 36.96을 얻는다. 이때 C는 탈락한다. 결국 C가 처음 비교할 금액은 <strong>13.24와 0</strong>이다.</p>
+<p>B가 먼저 제안해도 C는 같은 이유로 받아들인다. C가 직접 제안권을 얻으면 A보다 B를 선택한다. C는 B와 겨뤄야 우승 확률이 더 높다.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">제안권자</th>
+<th style="text-align: center;">결승</th>
+<th style="text-align: right;">A 기대 상금</th>
+<th style="text-align: right;">B 기대 상금</th>
+<th style="text-align: right;">C 기대 상금</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">AC</td>
+<td style="text-align: right;">86.76</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13.24</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">BC</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">79.35</td>
+<td style="text-align: right;">20.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">BC</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">79.35</td>
+<td style="text-align: right;">20.65</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="주도권을-얻으려고-돈을-쓰는-이유">주도권을 얻으려고 돈을 쓰는 이유</h3>
+<p>C는 기다리는 것이 유리하다. A와 B가 모두 나섰을 때 C는 가만히 있어도 16.95를 기대한다. 직접 뛰어들면 제안권을 얻을 기회가 생기지만 비용을 빼면 8.18만 남는다. 나머지 참여 조합에서도 C는 기다리는 쪽이 유리하다.</p>
+<p>아래 각 칸은 C가 기다릴 때 A와 B의 순기대효용을 차례로 표시한다.</p>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">A의 선택</th>
+<th style="text-align: right;">B 대기</th>
+<th style="text-align: right;">B 참여</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A 대기</td>
+<td style="text-align: right;">(40, 35)</td>
+<td style="text-align: right;">(0, 69.35)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">A 참여</td>
+<td style="text-align: right;">(76.76, 0)</td>
+<td style="text-align: right;"><strong>(33.38, 29.67)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A는 B가 기다리면 40보다 76.76을 택하고, B가 참여하면 0보다 33.38을 택한다. B도 같은 계산을 한다. 둘 다 참여하고 나면 두 사람 모두 함께 기다렸을 때보다 손해다. 이 단계에서 <strong>죄수의 딜레마</strong>가 생긴다.</p>
+<p>여기서 비교 기준에 주의해야 한다. 네 명일 때 A와 B가 멈추면 각각 31.01과 27.13을 받는다. 세 명일 때 함께 멈출 수 있다면 40과 35다. 하지만 둘 다 기다리겠다는 약속을 강제할 수 없어 실제로는 33.38과 29.67을 기대한다. 그래도 네 명일 때보다 낫다.</p>
+<h3 id="누가-가장-오래-살아남는가">누가 가장 오래 살아남는가?</h3>
+<div class="scroll-table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">참가자</th>
+<th style="text-align: center;">실력 순위</th>
+<th style="text-align: right;">결승 진출 확률</th>
+<th style="text-align: right;">최종 우승 확률</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">1위</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">43.38%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">2위</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">39.67%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">4위</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;">16.95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">3위</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>C는 두 강자가 모두 원하는 결승 상대다. 덕분에 결승 진출은 확실하지만 우승 확률은 결승 후보 가운데 가장 낮다. 삼자 결투 게임인 트루엘(Truel)에서처럼 실력 순위와 생존 순위가 달라질 수 있다. 트루엘에서는 명시적 동맹 없이도 이런 현상이 나타나므로 두 게임의 규칙까지 같지는 않다.</p>
+<h2 id="rival">5. 경쟁자를 남겨 두는 편이 유리할 때</h2>
+<p>세 사람이 남았을 때 제안권을 놓고 경쟁하는 비용을 k라고 하자. A와 B가 참여하고 C가 기다리는 구간에서는 A의 순기대값이 43.38−k, B의 순기대값이 39.67−k다.</p>
+<div class="scroll-table" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: center;">이후의 경쟁 비용</th>
+<th style="text-align: right;">A의 기대값</th>
+<th style="text-align: right;">B의 기대값</th>
+<th style="text-align: center;">두 사람이 D 탈락에 동의할 유인</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">35.38</td>
+<td style="text-align: right;">31.67</td>
+<td style="text-align: center;">있음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: right;">33.38</td>
+<td style="text-align: right;">29.67</td>
+<td style="text-align: center;">있음</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12</td>
+<td style="text-align: right;">31.38</td>
+<td style="text-align: right;">27.67</td>
+<td style="text-align: center;">있음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12.4</td>
+<td style="text-align: right;">30.98</td>
+<td style="text-align: right;">27.27</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: right;">30.38</td>
+<td style="text-align: right;">26.67</td>
+<td style="text-align: center;">없음</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">네 명이 공존</td>
+<td style="text-align: right;">31.01</td>
+<td style="text-align: right;">27.13</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>A가 동의하는 경계는 약 12.37, B의 경계는 약 12.54다. 두 사람이 모두 찬성해야 하므로 A가 먼저 돌아서는 순간 연합이 막힌다. 비용이 13이면 A는 D가 남아 있는 쪽에서 약 0.63억 원을 더 얻는다.</p>
+<p><strong>경쟁자의 존속 가치</strong>를 계산할 때는 그 사람이 사라진 자리를 누가 차지하며 그 뒤에 어떤 경쟁이 시작되는지도 따져야 한다.</p>
+<h2 id="core">6. 협조적 게임의 코어와 어떻게 연결되는가?</h2>
+<p>세 사람이 공동사업의 수익 100억 원을 50, 30, 20으로 나눈다. B와 C가 따로 사업을 하면 70억 원을 확보할 수 있다. 이익을 자유롭게 나눌 수 있고 계약을 지킬 수 있다면 40과 30으로 나눠 둘 다 지금보다 10씩 더 받을 수 있다. B와 C는 현재 배분을 깨고 나갈 수 있는 <strong>차단연합</strong>이다.</p>
+<p>이처럼 어떤 집단도 함께 이탈해 구성원 모두를 더 유리하게 만들 수 없는 배분들의 집합을 코어(Core)라고 한다. 효용을 자유롭게 이전할 수 있을 때는 전체 가치를 모두 배분하고 모든 부분연합 S에 대해 다음 조건을 만족해야 한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>N</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub><mo>≥</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{i\in N}x_i=v(N),\qquad \sum_{i\in S}x_i\ge v(S).
+</annotation></semantics></math></p>
+<p>그런데 B와 C가 약속한 분배를 강제할 수 없고, 후속 경쟁까지 계산한 결과가 55와 15라면 어떻게 될까? 총액은 여전히 70이지만 C는 원래 받던 20을 포기할 이유가 없다.</p>
+<p>네 사람의 경연에서는 우승 확률을 서로 넘겨줄 수 없다. 각자가 제안을 수락했을 때와 거절한 뒤의 기대값을 비교해야 한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>V</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">수락</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>V</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">거절 이후</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\Delta_i=V_i(\text{수락})-V_i(\text{거절 이후})
+</annotation></semantics></math></p>
+<p>모든 구성원의 차이가 양수이면 전원에게 이탈할 유인이 있다. 3절의 AB 연합에서는 작은 쪽의 이득도 2.37이다. 반면 4절의 C처럼 거절한 뒤 다른 연합이 생기면 거절의 가치는 현상 유지 몫보다 낮아진다.</p>
+<p><strong>협조적 분석</strong>은 함께 움직이면 누가 더 나아지는지 묻는다. <strong>비협조적 분석</strong>은 누가 먼저 제안하고 상대방이 거절하면 각자 실제로 무엇을 선택할지 묻는다. 두 질문을 순서대로 풀면 오늘의 동맹이 내일 깨질 것을 알고도 성립하는 이유가 보인다.</p>
+<p>여기서 확인한 것은 허용된 두 사람의 이탈과 후속 협상에 대한 결과다. 모든 크기의 연합과 재협상을 허용한 동태적 코어의 존재나 유일성까지 증명한 것은 아니다.</p>
+<h2 id="history">7. 역사 속에서 동맹이 바뀐 네 장면</h2>
+<h3 id="진양성에서-승리를-눈앞에-두고-돌아선-한씨와-위씨">진양성에서 승리를 눈앞에 두고 돌아선 한씨와 위씨</h3>
+<p><strong>기록.</strong> 《자치통감》 권1에 따르면 진(晉)의 지백은 한씨·위씨와 함께 조씨를 압박했다. 지백의 신하 치자(絺疵)는 승리가 가까워졌는데도 한씨와 위씨 두 수장이 기뻐하지 않고 걱정하는 표정을 보인다고 지적했다. 조씨가 사라지면 다음에는 자신들이 위험해질 수 있기 때문이었다.</p>
+<p>조씨의 사신 장맹담은 “脣亡則齒寒”, 곧 입술이 사라지면 이가 시리다는 말로 두 사람을 설득했다. 두 사람은 자신들도 그 점을 알고 있지만 일이 성사되기 전에 계획이 새어 나갈까 두렵다고 답한 것으로 기록돼 있다. 결국 한씨와 위씨는 조씨 편으로 돌아섰고 지씨가 몰락했다. <a target="_blank" rel="noopener noreferrer" href="https://skqs.dazhishi.com/show_qpdwnvjlyv.html">《자치통감》 권1 주기(周紀)</a></p>
+<p><strong>해석.</strong> 동맹을 바꾸면 무엇을 얻을지 이미 알아도 상대가 끝까지 함께할지 확신하지 못하면 움직이기 어렵다. 조씨가 살아남는 것 자체가 한씨와 위씨에게 가치가 있었다.</p>
+<h3 id="진秦이-여섯-나라를-병합할-때-제나라는-왜-고립됐을까">진(秦)이 여섯 나라를 병합할 때 제나라는 왜 고립됐을까?</h3>
+<p><strong>기록.</strong> 《사기》 권46은 제나라 재상 후승과 그 주변 인물들이 진으로부터 금품을 받았고 제왕에게 합종에서 떠날 것을 권했다고 전한다. 제나라는 다른 다섯 나라를 돕지 않았고, 진은 다섯 나라를 병합한 뒤 마지막으로 제나라를 병합했다. <a target="_blank" rel="noopener noreferrer" href="https://ctext.org/wiki.pl?chapter=364578&amp;if=gb&amp;remap=gb">《사기》 전경중완세가</a></p>
+<p><strong>해석.</strong> 개별 제휴는 나머지 나라가 함께 행동할 가능성을 낮춘다. 다만 이 기록에서 보상을 받은 사람과 독립을 잃은 주체는 서로 다르다. 재상 개인과 국가의 이해가 달랐을 수 있으므로, 제나라 전체가 멸망을 정확히 예견하고도 합리적으로 선택했다고 단정할 수 없다.</p>
+<h3 id="제2차-세계대전의-미국과-소련은-왜-협력했을까">제2차 세계대전의 미국과 소련은 왜 협력했을까?</h3>
+<p><strong>기록.</strong> 전쟁 전부터 관계가 불편했던 미국과 소련은 1941~1945년 독일에 맞서 협력했다. 유럽에서 공동의 적이 사라지자 포츠담 회담에서도 유럽 재건을 둘러싼 합의가 어려워졌다. <a target="_blank" rel="noopener noreferrer" href="https://history.state.gov/milestones/1937-1945/us-soviet">미국 국무부 외교사 자료실의 미·소 동맹 해설</a> · <a target="_blank" rel="noopener noreferrer" href="https://history.state.gov/milestones/1937-1945/potsdam-conf">포츠담 회담</a></p>
+<p><strong>해석.</strong> 장래에 영향력을 두고 경쟁할 가능성이 있어도 지금 함께 행동할 편익이 크면 동맹은 성립한다. 네 사람의 게임에서 A와 B가 다음 판의 경쟁을 예상하면서도 D를 탈락시키는 선택과 유사하다. 실제 양국이 냉전의 전개를 미리 정확히 알았다고 가정할 필요는 없다.</p>
+<h3 id="스페인-왕위계승전쟁에서-영국은-왜-동맹국의-완승을-경계했을까">스페인 왕위계승전쟁에서 영국은 왜 동맹국의 완승을 경계했을까?</h3>
+<p><strong>기록.</strong> 영국은 프랑스와 스페인의 결합을 경계해 오스트리아 등과 협력했다. 1711년 신성로마제국 황제 요제프 1세가 사망하면서 스페인 왕위 후보였던 카를 대공이 황제 자리를 이었다. 카를이 스페인 왕위까지 차지할 경우에도 유럽의 세력균형이 흔들릴 수 있었다. 영국은 프랑스와 별도로 평화를 협상했고 1713년 위트레흐트 조약이 체결됐다. 영국의 정권 교체와 전쟁에 대한 지지 약화도 영향을 주었다. <a target="_blank" rel="noopener noreferrer" href="https://www.nam.ac.uk/explore/spanish-succession">영국 국립육군박물관의 전쟁사 해설</a></p>
+<p><strong>해석.</strong> 동맹이 처음 내세운 목표가 그대로여도 그 목표를 달성한 뒤의 세계는 달라질 수 있다. 영국이 당초 지지하던 후보의 승리를 다시 평가하게 된 이유다.</p>
+<h2 id="notes">8. 결론과 계산 메모</h2>
+<p>네 사람의 게임에선 1위와 2위가 함께 3위를 탈락시킨다. 그 결과 두 강자는 서로보다 4위를 결승 상대로 선호한다. 그래서 4위가 결승에 오를 확률은 100%인데 우승 확률은 16.95%다. 다음 판의 경쟁 비용을 10에서 13으로 올리면 첫 동맹부터 성립할 유인이 사라진다.</p>
+<p>한 동맹의 성립과 해체를 이해하려면 세 가지를 확인하면 된다.</p>
+<ol type="1">
+<li>이 제안을 거절하면 상대방은 누구에게 가는가?</li>
+<li>함께 이긴 뒤에는 누구와 경쟁해야 하는가?</li>
+<li>그 경쟁에 드는 비용을 빼고도 지금보다 나아지는가?</li>
+</ol>
+<h3 id="계산을-다시-확인하려면">계산을 다시 확인하려면</h3>
+<p>세 사람이 남은 각 상태에서 결승 상대별 기대 상금을 구한다. 제안권자마다 가능한 두 가지 제안 순서를 놓고 마지막 협상부터 거꾸로 수락 여부를 따진다. 이어서 세 명의 참여·대기 조합 여덟 가지에서 혼자 선택을 바꾸어 이득을 보는 사람이 있는지 확인한다. 표는 중간값을 반올림하지 않고 최종 표시만 소수 둘째 자리로 반올림했다.</p>
+<p>예를 들어 D가 탈락한 뒤 A와 B가 각각 절반의 확률로 제안권을 얻는다. A의 기대값은 86.7613 ÷ 2 − 10 ≈ 33.38이다. B는 79.3457 ÷ 2 − 10 ≈ 29.67을 얻는다. C는 두 결승에서 얻는 기대 상금의 평균인 16.95를 받는다. 우승 확률의 합은 100%이고 순기대효용의 합은 두 사람의 비용 20을 뺀 80이다.</p>
+<p>이 글의 제목은 연합과 개별 선택을 함께 분석하는 이 모형에 붙인 이름이다. 수치 예제는 가상이며 역사 사례는 각 선택의 맥락을 비교하기 위해 제시했다.</p>
+<h3 id="함께-읽을-연구">함께 읽을 연구</h3>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://debrajray.com/wp-content/uploads/2017/12/KonishiRay.pdf">Konishi &amp; Ray (2003), Coalition Formation as a Dynamic Process</a> — 연합의 형성·해체와 미래가치.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://academic.oup.com/restud/article-abstract/75/4/987/1565073">Acemoglu, Egorov &amp; Sonin (2008), Coalition Formation in Non-Democracies</a> — 외부 경쟁에서 이기고 내부 이탈에도 견디는 지배연합.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.epicenter.name/Perea/Papers/CoreDynamicGames.pdf">Kranich, Perea &amp; Peters, Core Concepts for Dynamic TU Games</a> — 동태적 협조 게임에서 여러 코어 개념의 차이.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/math/0606181">Amengual &amp; Toral, Truels, or the Survival of the Weakest</a> — 삼자 경쟁에서 실력과 생존 가능성의 관계.</li>
+</ul>
+<footer><a href="game.html#dynamic-game">게임이론 목차</a> · <a href="cooperative-game.html">협조적 게임 / Core</a> · <a href="#dynamic-cooperative-and-noncooperative-game">맨 위로</a></footer>
+</main>
+</body>
+</html>
